@@ -5,6 +5,7 @@ import { ConfigProvider } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import { auth } from "@/auth";
 import { Providers } from "@/components/providers";
+import type { AuthUser } from "@/lib/stores/auth-user-store";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,7 +20,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Next.js + Drizzle + NextAuth + Ant Design",
-  description: "Starter template with pnpm, Next.js, Drizzle, NextAuth.js, Ant Design",
+  description:
+    "Starter template with pnpm, Next.js, Drizzle, NextAuth.js, Ant Design",
 };
 
 export default async function RootLayout({
@@ -28,6 +30,13 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const session = (await auth()) ?? null;
+  const initialUser: AuthUser | null = session?.user
+    ? {
+        name: session.user.name,
+        email: session.user.email,
+        image: session.user.image,
+      }
+    : null;
 
   return (
     <html
@@ -37,7 +46,9 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <AntdRegistry>
           <ConfigProvider locale={zhCN}>
-            <Providers session={session}>{children}</Providers>
+            <Providers session={session} initialUser={initialUser}>
+              {children}
+            </Providers>
           </ConfigProvider>
         </AntdRegistry>
       </body>
