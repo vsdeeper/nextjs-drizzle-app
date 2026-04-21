@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js + Drizzle + NextAuth + Ant Design
 
-## Getting Started
+这是一个基于 `Next.js` 的全栈模板项目，95% 以上的代码使用 cursor 完成，集成了以下技术栈：
 
-First, run the development server:
+- `Next.js`（App Router）
+- `NextAuth.js`（认证与会话）
+- `Drizzle ORM` + `SQLite`
+- `Ant Design`
+- `pnpm`
+
+## 快速开始
+
+### 1) 安装依赖
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2) 配置环境变量
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+复制环境变量模板：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+根据实际情况填写 `.env.local`，至少需要：
 
-To learn more about Next.js, take a look at the following resources:
+- `AUTH_SECRET`
+- `AUTH_URL`
+- GitHub OAuth 配置（如需 GitHub 登录）：
+  - `AUTH_GITHUB_ID`
+  - `AUTH_GITHUB_SECRET`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3) 初始化数据库
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm db:push
+```
 
-## Deploy on Vercel
+### 4) 启动开发服务
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+浏览器访问 [http://localhost:3000](http://localhost:3000)。
+
+## 常用脚本
+
+```bash
+pnpm dev         # 启动开发环境
+pnpm build       # 构建生产包
+pnpm start       # 启动生产服务
+pnpm lint        # 运行 ESLint
+pnpm db:generate # 生成 Drizzle 迁移文件
+pnpm db:push     # 推送 schema 到数据库
+pnpm db:studio   # 打开 Drizzle Studio
+```
+
+## 认证与路由说明
+
+- 登录页：`/login`
+- 未登录访问受保护页面时，会自动跳转到登录页
+- 登录成功后会自动回跳到原始访问页面（`callbackUrl`）
+
+## 项目结构（简要）
+
+- `src/app`：页面与 API 路由
+- `src/auth.ts`：NextAuth 配置
+- `src/proxy.ts`：全局登录拦截与重定向
+- `src/db`：Drizzle 数据库与 schema
+- `src/components`：通用组件
+- `src/lib`：工具函数与全局状态
+
+## 部署
+
+可部署到任意支持 Node.js 的平台（如 Vercel、Railway、自建服务器等）。
+部署前请确保生产环境变量与数据库可用。

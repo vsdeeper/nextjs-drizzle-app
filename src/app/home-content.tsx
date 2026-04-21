@@ -4,7 +4,6 @@ import { UserOutlined } from "@ant-design/icons";
 import { Avatar, Button, Card, Descriptions, Space, Typography } from "antd";
 import { signOut, useSession } from "next-auth/react";
 import { useAuthUserStore } from "@/lib/stores/auth-user-store";
-import { useEffect } from "react";
 
 const { Title, Paragraph, Text } = Typography;
 
